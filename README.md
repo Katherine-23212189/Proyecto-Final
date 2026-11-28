@@ -14,7 +14,7 @@ El caso de estudio corresponde al **sistema respiratorio**, considerando la bron
 
 **Integrantes:**
 - Katherine Coria Camacho — 23212189
-- Ernesto Jáuregui Bogarín — 23212203
+- Ernesto Jáuregui Bogarin — 23212203
 - Diego Pérez García — 23212635
 
 **Repositorio:** [Proyecto Final — GitHub](https://github.com/Katherine-23212189/Proyecto-Final)
