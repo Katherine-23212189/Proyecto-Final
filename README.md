@@ -212,24 +212,24 @@ Para analizar las diferencias entre una condición de referencia y una condició
 
 | Componente | Control | Caso |
 |---|---:|---:|
-| $R_t$ | $1\ k\Omega$ | $1\ k\Omega$ |
-| $L_t$ | $100\ mH$ | $100\ mH$ |
-| $C_s$ | $1\ \mu F$ | $1\ \mu F$ |
-| $R_1$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
-| $R_2$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
-| $R_3$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
+| $R_t$ | $1\,k\Omega$ | $1\,k\Omega$ |
+| $L_t$ | $100\,mH$ | $100\,mH$ |
+| $C_s$ | $1\,\mu F$ | $1\,\mu F$ |
+| $R_1$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
+| $R_2$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
+| $R_3$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
 
 ### Parámetros invariantes
 
 Los siguientes componentes mantienen el mismo valor en ambas condiciones:
 
-- Resistencia en serie: $R_t=1\ k\Omega$.
-- Inductancia: $L_t=100\ mH$.
-- Capacitancia: $C_s=1\ \mu F$.
+- Resistencia en serie: $R_t=1\,k\Omega$.
+- Inductancia: $L_t=100\,mH$.
+- Capacitancia: $C_s=1\,\mu F$.
 
 ### Parámetros modificados
 
-Las tres ramas resistivas presentan un incremento de $2.2\,k\Omega$ en la condición de control a $10\ k\Omega$ en la condición de caso.
+Las tres ramas resistivas presentan un incremento de $2.2\,k\Omega$ en la condición de control a $10\,k\Omega$ en la condición de caso.
 
 Este cambio permite estudiar cómo una modificación de la resistencia equivalente afecta la corriente que circula por las ramas y el voltaje medido en el nodo de salida.
 
@@ -258,7 +258,7 @@ R_{eq,control}=
 $$
 
 $$
-\boxed{R_{eq,control}\approx733.33\ \Omega}
+\boxed{R_{eq,control}\approx733.33\,\Omega}
 $$
 
 **Condición de caso:**
@@ -273,7 +273,7 @@ R_{eq,caso}=
 $$
 
 $$
-\boxed{R_{eq,caso}\approx3333.33\ \Omega}
+\boxed{R_{eq,caso}\approx3333.33\,\Omega}
 $$
 
 ### Efecto eléctrico y relación fisiológica
@@ -369,7 +369,97 @@ G(s)=
 }
 $$
 
-Esta expresión permite representar el comportamiento dinámico del circuito a partir de sus parámetros eléctricos.
+### 3.1. Función de transferencia para la condición de control
+
+Para la condición de control se utilizan los siguientes parámetros:
+
+```math
+R_t=1000\ \Omega
+```
+
+```math
+L_t=0.1\ H
+```
+
+```math
+C_s=1\times10^{-6}\ F
+```
+
+```math
+R_{eq}=733.33\ \Omega
+```
+
+Sustituyendo estos valores en la función de transferencia general:
+
+```math
+G_{control}(s)=
+\frac{733.33}
+{(0.1)(733.33)(10^{-6})s^2+
+[(1000)(733.33)(10^{-6})+0.1]s+
+(1000+733.33)}
+```
+
+Dividiendo el numerador y el denominador entre la resistencia equivalente:
+
+```math
+\boxed{
+G_{control}(s)=
+\frac{1}
+{10^{-7}s^2+0.00113636s+2.363636}
+}
+```
+
+### 3.2. Función de transferencia para el caso de bronquitis
+
+Para representar la condición alterada asociada con la bronquitis, se mantienen constantes la resistencia en serie, la inductancia y la capacitancia, mientras que la resistencia equivalente de las ramas paralelas cambia a:
+
+```math
+R_{eq}=3333.33\ \Omega
+```
+
+Sustituyendo los parámetros:
+
+```math
+G_{caso}(s)=
+\frac{3333.33}
+{(0.1)(3333.33)(10^{-6})s^2+
+[(1000)(3333.33)(10^{-6})+0.1]s+
+(1000+3333.33)}
+```
+
+Dividiendo el numerador y el denominador entre la resistencia equivalente:
+
+```math
+\boxed{
+G_{caso}(s)=
+\frac{1}
+{10^{-7}s^2+0.00103s+1.3}
+}
+```
+
+### 3.3. Comparación de las funciones de transferencia
+
+Las funciones obtenidas para ambas condiciones se presentan a continuación:
+
+**Control:**
+
+```math
+G_{control}(s)=
+\frac{1}
+{10^{-7}s^2+0.00113636s+2.363636}
+```
+
+**Caso de bronquitis:**
+
+```math
+G_{caso}(s)=
+\frac{1}
+{10^{-7}s^2+0.00103s+1.3}
+```
+
+Se observa que el cambio en la resistencia equivalente modifica los coeficientes del denominador de las funciones de transferencia, mientras que el coeficiente asociado al término de segundo orden permanece constante debido a que la inductancia y la capacitancia no cambian.
+
+Estas funciones permiten analizar y comparar matemáticamente el comportamiento dinámico del circuito en las condiciones de control y caso, y constituyen la representación que puede utilizarse posteriormente para realizar las simulaciones en MATLAB y Simulink.
 
 ### 4. Orden del sistema
 
@@ -423,7 +513,7 @@ Donde:
 | Duración | $1.0\ s$ |
 | Tiempo final de simulación | $3.0\ s$ |
 
-La amplitud de $1\ V$ corresponde a un valor normalizado con fines académicos, debido a que el circuito no está calibrado en unidades físicas de presión como $\text{cmH}_2\text{O}$ o $\text{Pa}$.
+La amplitud de $1\,V$ corresponde a un valor normalizado con fines académicos, debido a que el circuito no está calibrado en unidades físicas de presión como $\text{cmH}_2\text{O}$ o $\text{Pa}$.
 
 De igual manera, la escala temporal utilizada representa las condiciones establecidas para la simulación y no magnitudes fisiológicas medidas experimentalmente.
 
@@ -567,7 +657,7 @@ La implementación computacional permite representar el circuito eléctrico equi
 
 Se debe construir el circuito considerando la siguiente configuración:
 
-- Fuente de voltaje controlada por la señal de entrada.
+- Fuente de voltaje controlada.
 - Resistencia $R_t$ conectada en serie.
 - Inductancia $L_t$ conectada en serie.
 - Tres resistencias $R_1$, $R_2$ y $R_3$ conectadas en paralelo.
@@ -581,21 +671,21 @@ Se construyen dos modelos con la misma topología, pero con diferentes valores e
 
 **Control:**
 
-- $R_t=1\ k\Omega$
-- $L_t=100\ mH$
-- $C_s=1\ \mu F$
-- $R_1=R_2=R_3=2.2\ k\Omega$
+- $R_t=1\,k\Omega$
+- $L_t=100\,mH$
+- $C_s=1\,\mu F$
+- $R_1=R_2=R_3=2.2\,k\Omega$
 
 **Caso:**
 
-- $R_t=1\ k\Omega$
-- $L_t=100\ mH$
-- $C_s=1\ \mu F$
-- $R_1=R_2=R_3=10\ k\Omega$
+- $R_t=1\,k\Omega$
+- $L_t=100\,mH$
+- $C_s=1\,\mu F$
+- $R_1=R_2=R_3=10\,k\Omega$
 
 ### 3. Señal de entrada
 
-Se utiliza un pulso rectangular con amplitud de $1\ V$, tiempo de inicio de $0.2\ s$ y duración de $1\s$.
+Se utiliza un pulso rectangular con amplitud de $1\,V$, tiempo de inicio de $0.2\ s$ y duración de $1\s$.
 
 El intervalo total de simulación corresponde a $0$ a $3\s$.
 
@@ -828,3 +918,6 @@ Por lo tanto, el circuito constituye una aproximación didáctica para analizar 
 
 ---
 
+**Proyecto académico — Ingeniería Biomédica**  
+**Tecnológico Nacional de México / Instituto Tecnológico de Tijuana**  
+**Modelado de Sistemas Fisiológicos**
