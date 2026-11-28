@@ -212,24 +212,24 @@ Para analizar las diferencias entre una condición de referencia y una condició
 
 | Componente | Control | Caso |
 |---|---:|---:|
-| $R_t$ | $1\k\Omega$ | $1\k\Omega$ |
-| $L_t$ | $100\mH$ | $100\mH$ |
-| $C_s$ | $1\\mu F$ | $1\\mu F$ |
-| $R_1$ | $2.2\k\Omega$ | $10\k\Omega$ |
-| $R_2$ | $2.2\k\Omega$ | $10\k\Omega$ |
-| $R_3$ | $2.2\k\Omega$ | $10\k\Omega$ |
+| $R_t$ | $1\,k\Omega$ | $1\,k\Omega$ |
+| $L_t$ | $100\,mH$ | $100\,mH$ |
+| $C_s$ | $1\,\mu F$ | $1\,\mu F$ |
+| $R_1$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
+| $R_2$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
+| $R_3$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
 
 ### Parámetros invariantes
 
 Los siguientes componentes mantienen el mismo valor en ambas condiciones:
 
-- Resistencia en serie: $R_t=1\k\Omega$.
-- Inductancia: $L_t=100\mH$.
-- Capacitancia: $C_s=1\\mu F$.
+- Resistencia en serie: $R_t=1\,k\Omega$.
+- Inductancia: $L_t=100\,mH$.
+- Capacitancia: $C_s=1\,\mu F$.
 
 ### Parámetros modificados
 
-Las tres ramas resistivas presentan un incremento de $2.2\k\Omega$ en la condición de control a $10\k\Omega$ en la condición de caso.
+Las tres ramas resistivas presentan un incremento de $2.2\,k\Omega$ en la condición de control a $10\,k\Omega$ en la condición de caso.
 
 Este cambio permite estudiar cómo una modificación de la resistencia equivalente afecta la corriente que circula por las ramas y el voltaje medido en el nodo de salida.
 
@@ -336,7 +336,8 @@ Por medio del divisor de tensión:
 
 $$
 G(s)=\frac{V_s(s)}{F(s)}
-= \frac{Z_p}{R_t+sL_t+Z_p}
+=
+\frac{Z_p}{R_t+sL_t+Z_p}
 $$
 
 Sustituyendo la expresión de $Z_p$:
@@ -508,10 +509,10 @@ Donde:
 
 | Parámetro | Valor |
 |---|---:|
-| Amplitud | $1\ V$ |
-| Tiempo de inicio | $0.2\ s$ |
-| Duración | $1.0\ s$ |
-| Tiempo final de simulación | $3.0\ s$ |
+| Amplitud | $1\,V$ |
+| Tiempo de inicio | $0.2\,s$ |
+| Duración | $1.0\,s$ |
+| Tiempo final de simulación | $3.0\,s$ |
 
 La amplitud de $1\,V$ corresponde a un valor normalizado con fines académicos, debido a que el circuito no está calibrado en unidades físicas de presión como $\text{cmH}_2\text{O}$ o $\text{Pa}$.
 
@@ -543,7 +544,8 @@ Para el control:
 
 $$
 \frac{R_{eq}}{R_t+R_{eq}}
-= \frac{733.33}{1000+733.33}
+=
+\frac{733.33}{1000+733.33}
 \approx0.423
 $$
 
@@ -551,7 +553,8 @@ Para el caso:
 
 $$
 \frac{R_{eq}}{R_t+R_{eq}}
-= \frac{3333.33}{1000+3333.33}
+=
+\frac{3333.33}{1000+3333.33}
 \approx0.769
 $$
 
@@ -685,9 +688,9 @@ Se construyen dos modelos con la misma topología, pero con diferentes valores e
 
 ### 3. Señal de entrada
 
-Se utiliza un pulso rectangular con amplitud de $1\,V$, tiempo de inicio de $0.2\ s$ y duración de $1\s$.
+Se utiliza un pulso rectangular con amplitud de $1\,V$, tiempo de inicio de $0.2\,s$ y duración de $1\,s$.
 
-El intervalo total de simulación corresponde a $0$ a $3\s$.
+El intervalo total de simulación corresponde a $0$ a $3\,s$.
 
 ### 4. Comparación de las respuestas
 
@@ -917,7 +920,3 @@ Por lo tanto, el circuito constituye una aproximación didáctica para analizar 
 - West, J. B., & Luks, A. M. (2021). *West's Respiratory Physiology: The Essentials* (11th ed.). Wolters Kluwer.
 
 ---
-
-**Proyecto académico — Ingeniería Biomédica**  
-**Tecnológico Nacional de México / Instituto Tecnológico de Tijuana**  
-**Modelado de Sistemas Fisiológicos**
