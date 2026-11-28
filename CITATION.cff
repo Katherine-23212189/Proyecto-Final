@@ -1,0 +1,33 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: 'Proyecto: Sistema respiratorio'
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Katherine
+    family-names: Coria Camacho
+    email: l23212189@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+  - given-names: Ernesto
+    family-names: Jáuregui Bogarin
+    email: l23212203@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+  - given-names: Diego
+    family-names: Pérez García
+    email: l23212635@tijuana.tecnm.mx
+    affiliation: TecNM/IT Tijuana
+repository-code: 'https://github.com/Katherine-23212189/Proyecto-Final'
+keywords:
+  - Sistema respiratorio
+  - Bronquitis
+  - Analogía eléctrica
+  - Modelado fisiológico
+  - Resistencia de vías aéreas
+  - Sistema de segundo orden
+license: BSD-2-Clause
+version: '1.0'
+date-released: '2026-11-27'
