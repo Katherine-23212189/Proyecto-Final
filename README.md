@@ -336,8 +336,7 @@ Por medio del divisor de tensión:
 
 $$
 G(s)=\frac{V_s(s)}{F(s)}
-=
-\frac{Z_p}{R_t+sL_t+Z_p}
+=\frac{Z_p}{R_t+sL_t+Z_p}
 $$
 
 Sustituyendo la expresión de $Z_p$:
@@ -544,8 +543,7 @@ Para el control:
 
 $$
 \frac{R_{eq}}{R_t+R_{eq}}
-=
-\frac{733.33}{1000+733.33}
+= \frac{733.33}{1000+733.33}
 \approx0.423
 $$
 
@@ -553,8 +551,7 @@ Para el caso:
 
 $$
 \frac{R_{eq}}{R_t+R_{eq}}
-=
-\frac{3333.33}{1000+3333.33}
+= \frac{3333.33}{1000+3333.33}
 \approx0.769
 $$
 
