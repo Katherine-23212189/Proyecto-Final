@@ -212,24 +212,24 @@ Para analizar las diferencias entre una condición de referencia y una condició
 
 | Componente | Control | Caso |
 |---|---:|---:|
-| $R_t$ | $1\,k\Omega$ | $1\,k\Omega$ |
-| $L_t$ | $100\,mH$ | $100\,mH$ |
-| $C_s$ | $1\,\mu F$ | $1\,\mu F$ |
-| $R_1$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
-| $R_2$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
-| $R_3$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
+| $R_t$ | $1\k\Omega$ | $1\k\Omega$ |
+| $L_t$ | $100\mH$ | $100\mH$ |
+| $C_s$ | $1\\mu F$ | $1\\mu F$ |
+| $R_1$ | $2.2\k\Omega$ | $10\k\Omega$ |
+| $R_2$ | $2.2\k\Omega$ | $10\k\Omega$ |
+| $R_3$ | $2.2\k\Omega$ | $10\k\Omega$ |
 
 ### Parámetros invariantes
 
 Los siguientes componentes mantienen el mismo valor en ambas condiciones:
 
-- Resistencia en serie: $R_t=1\,k\Omega$.
-- Inductancia: $L_t=100\,mH$.
-- Capacitancia: $C_s=1\,\mu F$.
+- Resistencia en serie: $R_t=1\k\Omega$.
+- Inductancia: $L_t=100\mH$.
+- Capacitancia: $C_s=1\\mu F$.
 
 ### Parámetros modificados
 
-Las tres ramas resistivas presentan un incremento de $2.2\,k\Omega$ en la condición de control a $10\,k\Omega$ en la condición de caso.
+Las tres ramas resistivas presentan un incremento de $2.2\k\Omega$ en la condición de control a $10\k\Omega$ en la condición de caso.
 
 Este cambio permite estudiar cómo una modificación de la resistencia equivalente afecta la corriente que circula por las ramas y el voltaje medido en el nodo de salida.
 
