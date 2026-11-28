@@ -197,7 +197,7 @@ El diagrama debe permitir identificar:
 
 Se consideran dos configuraciones del circuito: una correspondiente a la condición de control y otra correspondiente al caso de bronquitis.
 
-![Diagrama del sistema respiratorio](Imagenes/Sistema%20respiratorio.png)
+![Diagrama del sistema respiratorio](Biorender20%Proyecto.jpeg)
 
 [Volver al contenido](#contenido)
 
