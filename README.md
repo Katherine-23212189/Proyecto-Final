@@ -2,11 +2,9 @@
 
 # Modelado cualitativo del sistema respiratorio y bronquitis mediante analogía eléctrica
 
-Repositorio académico de la asignatura **Modelado de Sistemas Fisiológicos**, correspondiente al programa de **Ingeniería Biomédica** del Tecnológico Nacional de México / Instituto Tecnológico de Tijuana. Esta práctica aborda la representación de un sistema fisiológico mediante analogías eléctricas, la formulación de modelos matemáticos y el análisis del comportamiento dinámico de sistemas de segundo orden.
+Repositorio académico de la asignatura **Modelado de Sistemas Fisiológicos**, correspondiente al programa de **Ingeniería Biomédica** del Tecnológico Nacional de México / Instituto Tecnológico de Tijuana. El proyecto integra la descripción de un proceso fisiológico, la representación mediante una analogía eléctrica, el análisis de parámetros y el estudio del comportamiento dinámico de un modelo de segundo orden.
 
-El caso de estudio corresponde al **sistema respiratorio bajo una condición de bronquitis**, utilizando un circuito eléctrico equivalente para representar de manera simplificada las propiedades mecánicas asociadas con la ventilación pulmonar, la resistencia de las vías aéreas, la distensibilidad pulmonar y la inertancia del gas respiratorio.
-
-Mediante una aproximación de parámetros concentrados, se comparan dos condiciones: un modelo de referencia denominado **control** y un modelo alterado denominado **caso**. La modificación de los parámetros eléctricos permite estudiar cómo los cambios en la resistencia equivalente afectan la respuesta dinámica del sistema.
+El caso de estudio corresponde al **sistema respiratorio**, considerando la bronquitis como una condición que modifica la resistencia de las vías aéreas. Mediante una analogía eléctrica se propone un circuito equivalente que permite comparar una condición de referencia (**control**) con una condición alterada (**caso**), modificando los valores de las ramas resistivas para estudiar sus efectos sobre la respuesta del sistema.
 
 **Docente:** Dr. Paul Antonio Valle Trujillo  
 **Departamento:** Ingeniería Eléctrica y Electrónica  
@@ -15,14 +13,11 @@ Mediante una aproximación de parámetros concentrados, se comparan dos condicio
 **Programa:** Ingeniería Biomédica  
 
 **Integrantes:**
-
 - Katherine Coria Camacho — 23212189
 - Ernesto Jáuregui Bogarín — 23212203
 - Diego Pérez García — 23212635
 
-**Repositorio de la asignatura:** [Modelado de Sistemas Fisiológicos — GitHub](https://github.com/DrPaulValle/MSF-IBF1020)
-
-**Sede:** Blvd. Alberto Limón Padilla s/n, Tijuana, C. P. 22454, B. C., México.
+**Repositorio:** [Proyecto Final — GitHub](https://github.com/Katherine-23212189/Proyecto-Final)
 
 ---
 
@@ -31,38 +26,38 @@ Mediante una aproximación de parámetros concentrados, se comparan dos condicio
 
 1. [Resumen](#resumen)
 2. [Competencia y objetivos](#objetivos)
-3. [Sistema fisiológico y enfermedad](#sistema)
-4. [Modelo fisiológico y analogía eléctrica](#analogia)
-5. [Diagrama del sistema respiratorio](#diagrama)
-6. [Parámetros de las condiciones de control y caso](#parametros)
-7. [Selección y justificación de la señal de entrada](#senales)
-8. [Interpretación del comportamiento esperado](#interpretacion)
-9. [Limitaciones del modelo propuesto](#limitaciones)
-10. [Implementación en MATLAB y Simulink](#implementacion)
-11. [Flujo de trabajo](#flujo)
-12. [Actividades del estudiante](#actividades)
-13. [Estructura del repositorio](#estructura)
-14. [Requisitos](#requisitos)
-15. [Reproducibilidad y entregables](#reproducibilidad)
-16. [Conclusiones](#conclusiones)
-17. [Referencias](#referencias)
+3. [Relación con el temario](#temario)
+4. [Sistema fisiológico y enfermedad](#sistema)
+5. [Analogía entre el circuito eléctrico y el sistema fisiológico](#analogia)
+6. [Diagrama del sistema respiratorio](#diagrama)
+7. [Parámetros del control y del caso](#parametros)
+8. [Formulación matemática del circuito](#modelo)
+9. [Selección y justificación de la señal de entrada](#senales)
+10. [Interpretación del comportamiento esperado](#interpretacion)
+11. [Limitaciones del modelo](#limitaciones)
+12. [Implementación en MATLAB y Simulink](#matlab)
+13. [Flujo de trabajo](#flujo)
+14. [Actividades del proyecto](#actividades)
+15. [Estructura del repositorio](#estructura)
+16. [Requisitos](#requisitos)
+17. [Reproducibilidad y entregables](#reproducibilidad)
+18. [Conclusiones](#conclusiones)
+19. [Referencias bibliográficas](#referencias)
 
 ---
 
 <a id="resumen"></a>
 ## Resumen
 
-La práctica tiene como propósito **modelar cualitativamente el comportamiento del sistema respiratorio bajo una condición de bronquitis mediante una analogía eléctrica**, considerando las propiedades mecánicas que intervienen en la ventilación pulmonar.
+El proyecto tiene como propósito **representar y analizar cualitativamente el comportamiento del sistema respiratorio mediante una analogía eléctrica**, considerando la bronquitis como una condición que modifica la resistencia al flujo de aire en las vías respiratorias.
 
-Para representar estos procesos se propone un circuito eléctrico equivalente que integra una fuente de voltaje controlada, una resistencia en serie, una inductancia, tres resistencias en paralelo y un capacitor. Estos elementos permiten establecer correspondencias fenomenológicas con el gradiente de presión que impulsa el flujo de aire, la resistencia de las vías aéreas, la inertancia del gas respiratorio y la distensibilidad del compartimento pulmonar.
+Para representar estos procesos se propone un circuito eléctrico equivalente de segundo orden, compuesto por una fuente de voltaje controlada, una resistencia y una inductancia en serie, además de tres ramas resistivas y una capacitancia conectadas en paralelo a tierra. Estos elementos permiten representar de manera simplificada propiedades relacionadas con el gradiente de presión, la resistencia al flujo, la inertancia del gas y la distensibilidad pulmonar.
 
-El modelo contempla dos condiciones de estudio: una condición de referencia denominada **control** y una condición alterada denominada **caso**. Para ambas se mantienen constantes los valores de la resistencia en serie, la inductancia y la capacitancia, mientras que las tres resistencias conectadas en paralelo se incrementan para representar cualitativamente el aumento de la resistencia de las vías aéreas asociado con la bronquitis.
+El modelo contempla dos condiciones de estudio: una condición de referencia denominada **control** y una condición alterada denominada **caso**. Para establecer la diferencia entre ambas, se mantienen constantes la resistencia de entrada, la inductancia y la capacitancia, mientras que se modifican los valores de las tres ramas resistivas.
 
-Se analiza la resistencia equivalente de las ramas paralelas y su influencia sobre la respuesta del sistema. Asimismo, se selecciona una señal de entrada tipo pulso rectangular de duración finita, con la finalidad de observar las etapas de activación, respuesta y recuperación del modelo.
+A partir de esta configuración se analiza cómo los cambios en la resistencia equivalente afectan el voltaje nodal, la respuesta transitoria y la descarga del capacitor. La implementación del modelo permite estudiar las diferencias entre ambas condiciones mediante una representación eléctrica simplificada.
 
-Finalmente, se consideran las diferencias esperadas entre las condiciones de control y caso, así como las limitaciones de la analogía eléctrica y el alcance académico de los resultados.
-
-**Palabras clave:** Sistema respiratorio; Bronquitis; Analogía eléctrica; Resistencia de vías aéreas; Compliancia pulmonar; Inertancia; Modelado fisiológico.
+**Palabras clave:** Sistema respiratorio; Bronquitis; Analogía eléctrica; Modelado fisiológico; Resistencia de vías aéreas; Sistema de segundo orden.
 
 [Volver al contenido](#contenido)
 
@@ -73,27 +68,45 @@ Finalmente, se consideran las diferencias esperadas entre las condiciones de con
 
 ### Competencia a desarrollar
 
-Modelizar sistemas fisiológicos mediante analogías eléctricas, parámetros concentrados y herramientas matemáticas para interpretar el comportamiento dinámico de diferentes condiciones fisiológicas.
+Modelizar sistemas fisiológicos mediante analogías eléctricas y herramientas matemáticas para representar sus propiedades dinámicas, analizar el efecto de las variaciones paramétricas y comprender el comportamiento de una condición fisiológica alterada respecto a una condición de referencia.
 
-En particular, la práctica permite relacionar las propiedades mecánicas del sistema respiratorio con componentes eléctricos, establecer una representación simplificada de la bronquitis y analizar cómo las modificaciones de los parámetros del circuito afectan su respuesta.
+En particular, el proyecto permite interpretar las alteraciones respiratorias asociadas con la bronquitis y representarlas mediante un circuito eléctrico equivalente, identificando la relación entre sus componentes y las propiedades fisiológicas que representan.
 
 ### Objetivo general
 
-Desarrollar un modelo eléctrico equivalente del sistema respiratorio para representar cualitativamente las alteraciones asociadas con la bronquitis, mediante la identificación de parámetros fisiológicos y eléctricos, con la finalidad de comparar el comportamiento dinámico de una condición de referencia y una condición alterada.
+Desarrollar un modelo cualitativo del sistema respiratorio mediante una analogía eléctrica de segundo orden, considerando la bronquitis como una condición que modifica la resistencia de las vías aéreas, para analizar las diferencias entre una condición de control y una condición alterada.
 
 ### Objetivos específicos
 
-- Describir el funcionamiento normal del sistema respiratorio y los procesos involucrados en la ventilación pulmonar.
+- Describir el funcionamiento general del sistema respiratorio.
 - Identificar las principales alteraciones funcionales asociadas con la bronquitis.
-- Establecer las correspondencias entre las propiedades fisiológicas y los componentes eléctricos.
-- Identificar la función de la fuente de entrada, resistencias, inductancia y capacitancia.
-- Construir el circuito eléctrico equivalente del sistema respiratorio.
-- Definir los parámetros correspondientes a las condiciones de control y caso.
-- Calcular la resistencia equivalente de las ramas conectadas en paralelo.
-- Analizar la influencia de las modificaciones paramétricas sobre el comportamiento del sistema.
-- Seleccionar una señal de entrada que permita observar las etapas transitorias y de recuperación.
-- Interpretar las diferencias esperadas en la respuesta de salida.
-- Identificar las limitaciones de la analogía eléctrica como representación de un sistema fisiológico real.
+- Relacionar las propiedades fisiológicas del sistema respiratorio con componentes eléctricos.
+- Identificar la función de cada elemento dentro del circuito equivalente.
+- Establecer los parámetros correspondientes a las condiciones de control y caso.
+- Obtener la resistencia equivalente de las ramas resistivas conectadas en paralelo.
+- Analizar el efecto de las variaciones de resistencia sobre la respuesta del circuito.
+- Seleccionar una señal de entrada que permita observar el comportamiento transitorio.
+- Interpretar las diferencias entre las respuestas esperadas de ambas condiciones.
+- Reconocer las limitaciones de la analogía eléctrica propuesta.
+
+[Volver al contenido](#contenido)
+
+---
+
+<a id="temario"></a>
+## Relación con el temario
+
+El proyecto integra contenidos correspondientes a la asignatura **Modelado de Sistemas Fisiológicos**, particularmente aquellos relacionados con la representación matemática de sistemas fisiológicos y el análisis de sistemas dinámicos.
+
+| Área | Contenidos aplicados |
+|---|---|
+| Modelado fisiológico | Descripción del funcionamiento del sistema respiratorio y sus alteraciones |
+| Analogías eléctricas | Correspondencia entre presión, flujo, resistencia, capacitancia e inductancia |
+| Modelado matemático | Representación de sistemas mediante componentes eléctricos |
+| Sistemas dinámicos | Análisis de la respuesta transitoria y del comportamiento en estado estacionario |
+| Simulación computacional | Implementación del circuito equivalente mediante MATLAB y Simulink |
+
+El enfoque combina **Ingeniería Biomédica, Electrónica, Modelado Matemático y Fisiología**, mediante el estudio de una condición respiratoria alterada y su representación mediante un circuito eléctrico equivalente.
 
 [Volver al contenido](#contenido)
 
@@ -104,91 +117,61 @@ Desarrollar un modelo eléctrico equivalente del sistema respiratorio para repre
 
 ### Funcionamiento normal del sistema respiratorio
 
-El sistema respiratorio garantiza el intercambio gaseoso de oxígeno (\(\text{O}_2\)) y dióxido de carbono (\(\text{CO}_2\)) entre la atmósfera y la sangre mediante tres procesos acoplados:
+El sistema respiratorio garantiza el intercambio gaseoso de oxígeno ($O_2$) y dióxido de carbono ($CO_2$) entre la atmósfera y la sangre mediante tres procesos relacionados: ventilación pulmonar, difusión alveolocapilar y perfusión capilar pulmonar.
 
-- **Ventilación pulmonar:** movimiento del aire hacia el interior y exterior de los pulmones.
-- **Difusión alveolocapilar:** intercambio de gases entre los alvéolos y la sangre.
-- **Perfusión capilar pulmonar:** circulación sanguínea a través de los capilares pulmonares.
-
-Durante la inspiración en reposo, la contracción del diafragma y de los músculos intercostales externos expande la caja torácica y disminuye la presión intrapleural y alveolar por debajo de la presión atmosférica. Este gradiente de presión permite el desplazamiento del aire hacia los alvéolos.
+Durante la inspiración en reposo, la contracción del diafragma y de los músculos intercostales externos expande la caja torácica y reduce la presión intrapleural y alveolar por debajo de la presión atmosférica. Esto genera un gradiente de presión que impulsa el flujo de aire hacia los alvéolos.
 
 Por otra parte, la espiración tranquila es predominantemente pasiva y depende del retroceso elástico del parénquima pulmonar y de la pared torácica.
 
 ### Estructura o proceso representado
 
-El modelo utiliza un enfoque de parámetros concentrados (*lumped-parameter*), mediante el cual el circuito eléctrico representa de forma simplificada la mecánica ventilatoria global o regional.
+El modelo utiliza un enfoque de parámetros concentrados (*lumped-parameter*), mediante el cual el circuito eléctrico representa de manera simplificada la mecánica ventilatoria global o regional.
 
-La representación considera el transporte convectivo del aire a través de las vías aéreas conductoras hacia compartimentos distensibles y resistivos, asociados con el almacenamiento de volumen y la distribución de presión.
+Se considera el transporte convectivo de aire a través de las vías aéreas conductoras hacia compartimentos distensibles y resistivos asociados con el almacenamiento de volumen y la distribución de presión.
 
 ### Alteraciones funcionales en la bronquitis
 
-La bronquitis es una condición caracterizada por la inflamación de la mucosa bronquial, edema de la pared, hipersecreción de moco y, en cuadros reactivos o crónicos, broncoconstricción.
+La bronquitis, tanto aguda como crónica, se caracteriza por la inflamación de la mucosa bronquial, edema de la pared, hipersecreción de moco y, en cuadros reactivos o crónicos, broncoconstricción.
 
-Estas alteraciones pueden provocar:
+Estas alteraciones reducen el área transversal efectiva de las vías aéreas, particularmente en bronquios y bronquiolos. Como consecuencia, aumenta la resistencia al flujo aéreo, se favorece el atrapamiento de aire, se altera la relación ventilación/perfusión ($\dot{V}/\dot{Q}$) y aumenta el trabajo respiratorio.
 
-- Reducción del área transversal efectiva de las vías aéreas.
-- Incremento de la resistencia al flujo de aire.
-- Dificultad para el desplazamiento del aire a través de los bronquios y bronquiolos.
-- Favorecimiento del atrapamiento aéreo.
-- Alteraciones en la relación ventilación/perfusión (\(\dot V/\dot Q\)).
-- Incremento del trabajo respiratorio.
+### Propiedades fisiológicas relacionadas con el modelo
 
-En el modelo propuesto, la bronquitis se representa mediante el incremento de los valores de las resistencias conectadas en paralelo, manteniendo constantes los demás componentes eléctricos.
-
-### Propiedades fisiológicas y elementos eléctricos
-
-| Propiedad fisiológica | Elemento eléctrico | Interpretación |
-|---|---|---|
-| Resistencia de las vías aéreas | Resistencia \(R\) | Oposición al flujo de aire por fricción viscosa |
-| Compliancia pulmonar | Capacitancia \(C\) | Capacidad de distensión y almacenamiento de volumen |
-| Inertancia del gas | Inductancia \(L\) | Oposición a los cambios rápidos del flujo respiratorio |
-
-La relación entre compliancia, volumen y presión se expresa mediante:
-
-\[
-C=\frac{\Delta V}{\Delta P}
-\]
-
-Esta expresión establece la correspondencia conceptual entre la distensibilidad pulmonar y la capacidad de almacenamiento de carga de un capacitor.
+- **Resistencia:** representa la oposición viscosa que presentan las vías aéreas al flujo de aire. Depende de la geometría del conducto y de las propiedades del fluido.
+- **Capacitancia o compliancia:** representa la distensibilidad del parénquima pulmonar o del compartimento alveolar, relacionada con la capacidad de almacenar volumen ante cambios de presión.
+- **Inductancia o inertancia:** representa la oposición a los cambios rápidos del flujo de aire debido a la masa del gas respiratorio y, en menor medida, de los tejidos acelerados.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="analogia"></a>
-## Modelo fisiológico y analogía eléctrica
+## Analogía entre el circuito eléctrico y el sistema fisiológico
 
-El circuito eléctrico utilizado permite representar de manera fenomenológica algunas propiedades mecánicas del sistema respiratorio mediante componentes eléctricos equivalentes.
+En la topología implementada en Simulink, una fuente de voltaje controlada por $F(t)$ alimenta en serie a una resistencia $R_t$ y una inductancia $L_t$.
 
-La topología implementada consiste en una fuente de voltaje controlada por \(F(t)\), conectada en serie con una resistencia \(R_t\) y una inductancia \(L_t\).
+El nodo posterior conecta en paralelo tres ramas resistivas ($R_1$, $R_2$ y $R_3$) y un capacitor $C_s$, todos referenciados a tierra. El voltaje nodal se registra mediante un sensor de voltaje conectado a través del capacitor.
 
-Después de estos componentes se encuentra un nodo de salida del cual se derivan cuatro ramas conectadas en paralelo: tres resistencias (\(R_1\), \(R_2\) y \(R_3\)) y un capacitor \(C_s\), todos referenciados a tierra.
+La analogía permite representar las propiedades principales del sistema respiratorio mediante componentes eléctricos.
 
-El voltaje nodal se registra mediante un sensor de voltaje identificado como \(V\), conectado a través del capacitor \(C_s\).
-
-### Correspondencia entre los componentes eléctricos y el sistema fisiológico
+### Correspondencia entre los elementos
 
 | Componente eléctrico | Función dentro del circuito | Propiedad o proceso fisiológico asociado |
 |---|---|---|
-| Fuente controlada \(F(t)\) | Impone una diferencia de potencial dependiente del tiempo. | Gradiente de presión impulsor del flujo respiratorio. |
-| \(R_t\) | Limita la corriente en serie después de la fuente. | Resistencia de las vías aéreas proximales o resistencia de interfaz. |
-| \(L_t\) | Se opone a cambios rápidos de corriente. | Inertancia del gas respiratorio. |
-| \(R_1\), \(R_2\), \(R_3\) | Forman ramas resistivas conectadas en paralelo. | Vías aéreas paralelas o conductancias de ramificaciones pulmonares. |
-| \(C_s\) | Almacena carga eléctrica proporcional al voltaje aplicado. | Compliancia pulmonar o distensibilidad del compartimento distal. |
-| Sensor \(V\) | Registra el voltaje nodal respecto a tierra. | Presión manométrica o grado de distensión del compartimento modelado. |
+| Fuente controlada $F(t)$ | Impone una diferencia de potencial dependiente del tiempo respecto a tierra. | Gradiente de presión impulsor asociado con el esfuerzo ventilatorio. |
+| $R_t$ | Limita la corriente en serie inmediatamente después de la fuente. | Resistencia de vías aéreas proximales o resistencia de interfaz. |
+| $L_t$ | Se opone a cambios rápidos de corriente. | Inertancia del gas en las vías aéreas conductoras. |
+| $R_1$, $R_2$, $R_3$ | Ramas resistivas en paralelo entre el nodo de salida y tierra. | Vías aéreas paralelas o conductancias de ramificaciones y regiones pulmonares. |
+| $C_s$ | Almacena carga eléctrica proporcional al voltaje nodal. | Compliancia pulmonar o distensibilidad del compartimento distal. |
+| Sensor $V$ | Mide el voltaje a través de $C_s$ respecto a tierra. | Presión manométrica o grado de distensión del compartimento modelado. |
 
-### Variables principales del modelo
+### Justificación de la analogía
 
-| Variable | Descripción |
-|---|---|
-| \(F(t)\) | Señal de excitación aplicada mediante la fuente controlada. |
-| \(R_t\) | Resistencia eléctrica en serie. |
-| \(L_t\) | Inductancia eléctrica en serie. |
-| \(R_1\), \(R_2\), \(R_3\) | Resistencias conectadas en paralelo. |
-| \(C_s\) | Capacitancia del circuito. |
-| \(V\) | Voltaje nodal registrado mediante el sensor. |
+La fuente controlada representa el gradiente de presión que impulsa el flujo respiratorio. La resistencia en serie representa la oposición al flujo en las vías aéreas proximales, mientras que la inductancia representa la inertancia del gas respiratorio.
 
-> **Alcance de la analogía:** las correspondencias representan aproximaciones biofísicas y fenomenológicas con fines académicos. Los parámetros eléctricos no equivalen directamente a magnitudes fisiológicas medidas experimentalmente.
+Las tres resistencias conectadas en paralelo permiten representar de forma simplificada diferentes regiones o ramificaciones de las vías aéreas. Por último, el capacitor representa la distensibilidad del compartimento pulmonar, mientras que el sensor de voltaje permite observar la variable nodal del modelo.
+
+**Alcance de la analogía:** las correspondencias anteriores constituyen una aproximación biofísica y fenomenológica con fines académicos. Los valores eléctricos utilizados no representan directamente magnitudes fisiológicas medidas experimentalmente.
 
 [Volver al contenido](#contenido)
 
@@ -197,120 +180,202 @@ El voltaje nodal se registra mediante un sensor de voltaje identificado como \(V
 <a id="diagrama"></a>
 ## Diagrama del sistema respiratorio
 
-La representación gráfica del modelo permite identificar los elementos eléctricos y su correspondencia con los procesos fisiológicos involucrados en la ventilación pulmonar.
+El circuito eléctrico equivalente se construye a partir de la representación simplificada de la mecánica ventilatoria.
 
-El diagrama debe mostrar la relación entre el sistema respiratorio, las propiedades fisiológicas representadas y los componentes del circuito eléctrico equivalente.
+La topología contiene una fuente de voltaje controlada, seguida de una resistencia y una inductancia conectadas en serie. Después de estos componentes se encuentra un nodo donde se conectan las tres ramas resistivas y el capacitor en paralelo hacia tierra.
 
-### Elementos que conforman la representación
+El diagrama debe permitir identificar:
 
-1. Fuente controlada \(F(t)\), asociada con el gradiente de presión impulsor.
-2. Resistencia \(R_t\), relacionada con la resistencia de las vías aéreas proximales.
-3. Inductancia \(L_t\), asociada con la inertancia del gas respiratorio.
-4. Resistencias \(R_1\), \(R_2\) y \(R_3\), relacionadas con las vías aéreas paralelas.
-5. Capacitancia \(C_s\), asociada con la compliancia pulmonar.
-6. Sensor de voltaje \(V\), utilizado para registrar la variable de salida.
-7. Referencia eléctrica o tierra.
+1. Fuente de entrada $F(t)$.
+2. Resistencia en serie $R_t$.
+3. Inductancia en serie $L_t$.
+4. Resistencias paralelas $R_1$, $R_2$ y $R_3$.
+5. Capacitancia $C_s$.
+6. Nodo de salida.
+7. Sensor de voltaje $V$.
+8. Referencia eléctrica o tierra.
 
-Se deben considerar las dos condiciones de estudio: control y caso, conservando la misma topología y modificando únicamente los parámetros establecidos.
-
-### Representación fisiológica
-
-La interpretación visual debe permitir reconocer cómo el flujo de aire se relaciona con las resistencias de las vías aéreas, la inertancia del gas y la distensibilidad del compartimento pulmonar.
-
-**Evidencia gráfica:**
+Se consideran dos configuraciones del circuito: una correspondiente a la condición de control y otra correspondiente al caso de bronquitis.
 
 ![Diagrama del sistema respiratorio](Imagenes/Sistema%20respiratorio.png)
-
-*Nota: agregar en la carpeta `Imagenes` el diagrama correspondiente al sistema respiratorio y su analogía eléctrica.*
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="parametros"></a>
-## Parámetros de las condiciones de control y caso
+## Parámetros del control y del caso
 
-Para comparar el comportamiento del sistema respiratorio se establecen dos condiciones: una condición de referencia denominada **control** y una condición alterada denominada **caso**.
+Para analizar las diferencias entre una condición de referencia y una condición alterada, se establecen dos conjuntos de parámetros para el circuito eléctrico equivalente.
 
-Al contrastar los parámetros suministrados para ambos modelos se identifican componentes que permanecen constantes y componentes que presentan modificaciones.
-
-### Valores de los componentes eléctricos
+### Valores de los componentes
 
 | Componente | Control | Caso |
 |---|---:|---:|
-| \(R_t\) | \(1\,k\Omega\) | \(1\,k\Omega\) |
-| \(L_t\) | \(100\,mH\) | \(100\,mH\) |
-| \(C_s\) | \(1\,\mu F\) | \(1\,\mu F\) |
-| \(R_1\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-| \(R_2\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-| \(R_3\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
+| $R_t$ | $1\ k\Omega$ | $1\ k\Omega$ |
+| $L_t$ | $100\ mH$ | $100\ mH$ |
+| $C_s$ | $1\ \mu F$ | $1\ \mu F$ |
+| $R_1$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
+| $R_2$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
+| $R_3$ | $2.2\ k\Omega$ | $10\ k\Omega$ |
 
 ### Parámetros invariantes
 
-Los siguientes componentes conservan sus valores en ambas condiciones:
+Los siguientes componentes mantienen el mismo valor en ambas condiciones:
 
-- Resistencia en serie: \(R_t=1\,k\Omega\).
-- Inductancia: \(L_t=100\,mH\).
-- Capacitancia: \(C_s=1\,\mu F\).
+- Resistencia en serie: $R_t=1\ k\Omega$.
+- Inductancia: $L_t=100\ mH$.
+- Capacitancia: $C_s=1\ \mu F$.
 
 ### Parámetros modificados
 
-Las tres resistencias conectadas en paralelo presentan un incremento de \(2.2\,k\Omega\) en la condición de control a \(10\,k\Omega\) en la condición de caso.
+Las tres ramas resistivas presentan un incremento de $2.2\,k\Omega$ en la condición de control a $10\ k\Omega$ en la condición de caso.
 
-Este cambio permite representar cualitativamente el incremento de la resistencia de las vías aéreas asociado con el estrechamiento de los conductos respiratorios por inflamación, edema y acumulación de secreciones.
+Este cambio permite estudiar cómo una modificación de la resistencia equivalente afecta la corriente que circula por las ramas y el voltaje medido en el nodo de salida.
 
-### Cálculo de la resistencia equivalente
+### Resistencia equivalente
 
-Debido a que las tres resistencias se encuentran conectadas en paralelo, la resistencia equivalente se obtiene mediante:
+Debido a que las tres resistencias se encuentran conectadas en paralelo, su resistencia equivalente se calcula mediante:
 
-\[
-R_{\text{eq}}=
+$$
+R_{eq}=
 \left(
 \frac{1}{R_1}+
 \frac{1}{R_2}+
 \frac{1}{R_3}
 \right)^{-1}
-\]
+$$
 
 **Condición de control:**
 
-\[
-R_{\text{eq,control}}=
+$$
+R_{eq,control}=
 \left(
 \frac{1}{2200}+
 \frac{1}{2200}+
 \frac{1}{2200}
 \right)^{-1}
-\]
+$$
 
-\[
-\boxed{R_{\text{eq,control}}\approx733.33\,\Omega}
-\]
+$$
+\boxed{R_{eq,control}\approx733.33\ \Omega}
+$$
 
 **Condición de caso:**
 
-\[
-R_{\text{eq,caso}}=
+$$
+R_{eq,caso}=
 \left(
 \frac{1}{10000}+
 \frac{1}{10000}+
 \frac{1}{10000}
 \right)^{-1}
-\]
+$$
 
-\[
-\boxed{R_{\text{eq,caso}}\approx3333.33\,\Omega}
-\]
+$$
+\boxed{R_{eq,caso}\approx3333.33\ \Omega}
+$$
 
-### Comparación de las resistencias equivalentes
+### Efecto eléctrico y relación fisiológica
 
-| Característica | Control | Caso |
-|---|---:|---:|
-| Resistencia individual | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-| Número de ramas | 3 | 3 |
-| Resistencia equivalente | \(0.733\,k\Omega\) | \(3.333\,k\Omega\) |
+El incremento de las resistencias paralelas eleva la resistencia equivalente del circuito. Desde el punto de vista fisiológico, un aumento de la resistencia de las vías aéreas es cualitativamente razonable en la bronquitis debido al estrechamiento de la luz bronquial ocasionado por el edema, las secreciones mucosas y la broncoconstricción.
 
-El incremento de la resistencia equivalente modifica la distribución de corriente y las características dinámicas del circuito, permitiendo estudiar las diferencias entre las dos condiciones.
+Sin embargo, es importante considerar que la ubicación de las resistencias en paralelo con el capacitor modifica la interpretación del resultado: al incrementar estas resistencias se reduce la corriente que puede derivarse a tierra y tiende a aumentar el voltaje en el capacitor.
+
+Por ello, el cambio de parámetros representa una comparación eléctrica cualitativa y no una reproducción directa de todos los efectos fisiológicos de la bronquitis.
+
+[Volver al contenido](#contenido)
+
+---
+
+<a id="modelo"></a>
+## Formulación matemática del circuito
+
+### 1. Resistencia equivalente
+
+Las tres ramas resistivas se encuentran conectadas en paralelo, por lo que su resistencia equivalente se expresa como:
+
+$$
+R_{eq}=
+\left(
+\frac{1}{R_1}+
+\frac{1}{R_2}+
+\frac{1}{R_3}
+\right)^{-1}
+$$
+
+Esta resistencia permite simplificar el análisis del circuito, sustituyendo las tres ramas por una sola resistencia equivalente conectada entre el nodo de salida y tierra.
+
+### 2. Impedancia equivalente del capacitor y las resistencias
+
+La impedancia del capacitor es:
+
+$$
+Z_C=\frac{1}{sC_s}
+$$
+
+La combinación en paralelo entre el capacitor y la resistencia equivalente se expresa como:
+
+$$
+Z_p=
+\frac{R_{eq}Z_C}{R_{eq}+Z_C}
+$$
+
+Sustituyendo la impedancia capacitiva:
+
+$$
+Z_p=
+\frac{R_{eq}}{1+sR_{eq}C_s}
+$$
+
+### 3. Función de transferencia
+
+Considerando que la fuente controlada representa una entrada de voltaje, la resistencia $R_t$ y la inductancia $L_t$ se encuentran en serie con la impedancia equivalente $Z_p$.
+
+Por medio del divisor de tensión:
+
+$$
+G(s)=\frac{V_s(s)}{F(s)}
+= \frac{Z_p}{R_t+sL_t+Z_p}
+$$
+
+Sustituyendo la expresión de $Z_p$:
+
+$$
+G(s)=
+\frac{R_{eq}}
+{(R_t+sL_t)(1+sR_{eq}C_s)+R_{eq}}
+$$
+
+Desarrollando el denominador:
+
+$$
+G(s)=
+\frac{R_{eq}}
+{L_tR_{eq}C_s s^2+
+(R_tR_{eq}C_s+L_t)s+
+(R_t+R_{eq})}
+$$
+
+Por lo tanto, la función de transferencia del circuito simplificado es:
+
+$$
+\boxed{
+G(s)=
+\frac{R_{eq}}
+{L_tR_{eq}C_s s^2+
+(R_tR_{eq}C_s+L_t)s+
+(R_t+R_{eq})}
+}
+$$
+
+Esta expresión permite representar el comportamiento dinámico del circuito a partir de sus parámetros eléctricos.
+
+### 4. Orden del sistema
+
+La función de transferencia presenta un polinomio de segundo grado en el denominador, debido a la presencia de dos elementos independientes de almacenamiento de energía: la inductancia $L_t$ y la capacitancia $C_s$.
+
+Por lo tanto, el modelo corresponde a un sistema de segundo orden.
 
 [Volver al contenido](#contenido)
 
@@ -319,268 +384,232 @@ El incremento de la resistencia equivalente modifica la distribución de corrien
 <a id="senales"></a>
 ## Selección y justificación de la señal de entrada
 
-La señal de entrada constituye un elemento importante para estudiar el comportamiento dinámico del modelo, ya que determina la forma en que el sistema es excitado y permite observar sus respuestas transitorias y de recuperación.
-
-Para el desarrollo de la práctica se consideran diferentes tipos de señales:
+Para analizar el comportamiento dinámico del circuito se consideran diferentes señales de entrada, cada una con características que permiten estudiar distintos aspectos de la respuesta del sistema.
 
 | Señal de entrada | Ventajas principales | Limitaciones |
 |---|---|---|
-| Escalón | Permite observar la respuesta transitoria y el valor en estado estacionario. | Representa un cambio instantáneo y mantiene el estímulo indefinidamente. |
-| Pulso rectangular | Permite analizar la activación y recuperación posterior al estímulo. | Presenta cambios instantáneos de amplitud. |
-| Sinusoidal | Representa el carácter cíclico de la respiración. | Una sola frecuencia no permite explorar todo el comportamiento dinámico. |
-| Rampa | Representa un incremento progresivo del esfuerzo respiratorio. | No permite observar ciclos repetidos ni una recuperación posterior a un estímulo acotado. |
-| Pseudoaleatoria | Permite excitar diferentes frecuencias simultáneamente. | No representa directamente un patrón respiratorio fisiológico estándar. |
+| Escalón | Permite observar la respuesta transitoria, el tiempo de establecimiento y la ganancia en estado estacionario. | Representa un cambio instantáneo y mantiene el estímulo indefinidamente. |
+| Pulso rectangular | Permite observar la fase de excitación y la recuperación posterior al estímulo. | Presenta flancos discontinuos ideales y requiere seleccionar una duración adecuada. |
+| Sinusoidal | Reproduce el carácter cíclico de la respiración y facilita analizar amplitud y desfase. | Una sola frecuencia no permite estudiar todo el comportamiento frecuencial. |
+| Rampa | Representa un incremento progresivo del esfuerzo respiratorio. | No permite evaluar ciclos repetidos ni una recuperación posterior a un estímulo limitado. |
+| Pseudoaleatoria | Permite excitar múltiples frecuencias y estudiar el comportamiento del sistema. | No presenta una interpretación directa como patrón respiratorio estándar. |
 
 ### Señal seleccionada: pulso rectangular de duración finita
 
-Se selecciona un **pulso rectangular de duración finita** porque permite observar en una misma simulación tres etapas importantes:
+Se selecciona un **pulso rectangular de duración finita**, debido a que permite observar en una sola simulación el comportamiento transitorio durante la activación, la respuesta durante el estímulo y la recuperación posterior al finalizar la entrada.
 
-1. La activación del sistema al comenzar el estímulo.
-2. La respuesta durante el periodo de aplicación de la señal.
-3. La recuperación pasiva al finalizar el estímulo.
+La señal se representa mediante:
 
-La expresión matemática de la señal es:
-
-\[
-u(t)=A\left[\theta(t-t_0)-\theta(t-t_0-T_p)\right]
-\]
+$$
+u(t)=A\left[
+\theta(t-t_0)-
+\theta(t-t_0-T_p)
+\right]
+$$
 
 Donde:
 
-- \(A\): amplitud del pulso.
-- \(t_0\): tiempo de inicio.
-- \(T_p\): duración del pulso.
-- \(\theta(\cdot)\): función escalón unitario.
+- $A$ representa la amplitud del pulso.
+- $t_0$ representa el tiempo de inicio.
+- $T_p$ representa la duración del pulso.
+- $\theta(\cdot)$ representa la función escalón unitario.
 
-### Parámetros de la señal
+### Parámetros temporales
 
 | Parámetro | Valor |
 |---|---:|
-| Amplitud \(A\) | \(1\,V\) |
-| Tiempo de inicio \(t_0\) | \(0.2\,s\) |
-| Duración \(T_p\) | \(1.0\,s\) |
-| Tiempo inicial | \(0\,s\) |
-| Tiempo final | \(3.0\,s\) |
+| Amplitud | $1\ V$ |
+| Tiempo de inicio | $0.2\ s$ |
+| Duración | $1.0\ s$ |
+| Tiempo final de simulación | $3.0\ s$ |
 
-La amplitud de \(1\,V\) se utiliza como un valor normalizado académico, debido a que el circuito no se encuentra calibrado en unidades físicas de presión como \(\text{cmH}_2\text{O}\) o \(\text{Pa}\).
+La amplitud de $1\ V$ corresponde a un valor normalizado con fines académicos, debido a que el circuito no está calibrado en unidades físicas de presión como $\text{cmH}_2\text{O}$ o $\text{Pa}$.
 
-Asimismo, la escala temporal establecida tiene fines académicos y no representa directamente un patrón respiratorio medido experimentalmente.
-
-### Justificación fisiológica
-
-La aplicación de un pulso rectangular permite representar una perturbación o esfuerzo ventilatorio transitorio de duración limitada. Al finalizar la entrada, es posible observar la respuesta de recuperación del sistema y analizar las diferencias entre las condiciones de control y caso.
+De igual manera, la escala temporal utilizada representa las condiciones establecidas para la simulación y no magnitudes fisiológicas medidas experimentalmente.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="interpretacion"></a>
-## Interpretación del comportamiento esperado de la salida
+## Interpretación del comportamiento esperado
 
-El voltaje nodal registrado mediante el sensor \(V\) se considera una variable análoga a la presión o al grado de distensión del compartimento representado.
-
-Al incrementar los valores de \(R_1\), \(R_2\) y \(R_3\), la resistencia equivalente del bloque paralelo aumenta, modificando la respuesta del sistema.
-
-A partir del análisis circuital se esperan las siguientes diferencias cualitativas:
+Considerando el voltaje nodal medido por el sensor $V$ como una variable análoga a la presión o distensión del compartimento representado, el incremento de las resistencias paralelas modifica el comportamiento eléctrico del sistema.
 
 ### 1. Amplitud y atenuación
 
-Durante el régimen permanente del pulso, el divisor de tensión formado por \(R_t\) y \(R_{\text{eq}}\) permite obtener una fracción de la señal de entrada diferente para cada condición.
+En estado estacionario, el divisor de tensión formado por $R_t$ y $R_{eq}$ determina la proporción de la señal de entrada que aparece en el nodo de salida.
 
-La relación se expresa mediante:
+La relación de voltaje en estado estacionario se expresa como:
 
-\[
-V_s=V_e
-\left(
-\frac{R_{\text{eq}}}{R_t+R_{\text{eq}}}
+$$
+V_{s,ss}=
+V_e\left(
+\frac{R_{eq}}{R_t+R_{eq}}
 \right)
-\]
+$$
 
 Para el control:
 
-\[
-\frac{R_{\text{eq}}}{R_t+R_{\text{eq}}}
+$$
+\frac{R_{eq}}{R_t+R_{eq}}
+= \frac{733.33}{1000+733.33}
 \approx0.423
-\]
+$$
 
 Para el caso:
 
-\[
-\frac{R_{\text{eq}}}{R_t+R_{\text{eq}}}
+$$
+\frac{R_{eq}}{R_t+R_{eq}}
+= \frac{3333.33}{1000+3333.33}
 \approx0.769
-\]
+$$
 
-Por lo tanto, el incremento de la resistencia equivalente produce una mayor amplitud de voltaje en el nodo de salida.
+Por lo tanto, el caso presenta una mayor proporción de voltaje en el nodo de salida respecto al control.
 
-### 2. Tiempo de respuesta y establecimiento
+### 2. Tiempo de respuesta
 
-Al aumentar \(R_{\text{eq}}\), también aumenta la constante de tiempo asociada con el nodo capacitivo:
+El incremento de la resistencia equivalente modifica la dinámica de carga y descarga del capacitor.
 
-\[
-\tau=R_{\text{eq}}C_s
-\]
+La constante de tiempo asociada al nodo capacitivo se aproxima mediante:
+
+$$
+\tau=R_{eq}C_s
+$$
 
 Para el control:
 
-\[
-\tau_{\text{control}}\approx0.733\,ms
-\]
+$$
+\tau_{control}=
+733.33(1\times10^{-6})
+$$
+
+$$
+\boxed{\tau_{control}\approx0.733\,ms}
+$$
 
 Para el caso:
 
-\[
-\tau_{\text{caso}}\approx3.333\,ms
-\]
+$$
+\tau_{caso}=
+3333.33(1\times10^{-6})
+$$
 
-Esto representa un incremento aproximado de 4.5 veces en la constante de tiempo, modificando la dinámica de carga y descarga del capacitor.
+$$
+\boxed{\tau_{caso}\approx3.333\,ms}
+$$
 
-### 3. Comportamiento transitorio y oscilaciones
+La constante de tiempo aproximada del caso es mayor que la del control, lo que modifica la velocidad de carga y descarga del capacitor.
 
-La relación entre \(L_t\), \(C_s\), \(R_t\) y \(R_{\text{eq}}\) determina el amortiguamiento del circuito RLC serie-paralelo.
+### 3. Comportamiento transitorio
 
-La modificación de la resistencia equivalente puede alterar la forma de la respuesta transitoria, incluyendo el sobreimpulso y el amortiguamiento.
+En el circuito RLC serie-paralelo, la relación entre $L_t$, $C_s$, $R_t$ y $R_{eq}$ determina el amortiguamiento del sistema.
+
+La modificación de la resistencia equivalente altera el comportamiento transitorio y puede modificar la forma de la respuesta durante la activación y recuperación del circuito.
 
 ### 4. Desfase
 
-Ante componentes frecuenciales o excitaciones periódicas, los cambios en la impedancia equivalente modifican el ángulo de fase entre la señal de entrada \(F(t)\) y la salida nodal.
+Ante componentes frecuenciales o excitaciones periódicas, el cambio en la impedancia equivalente modifica el ángulo de fase entre la entrada $F(t)$ y la salida nodal.
 
 ### 5. Recuperación después del estímulo
 
-Al finalizar el pulso, el capacitor comienza a descargarse a través de las resistencias conectadas en paralelo.
+Al finalizar el pulso, el capacitor comienza a descargarse a través de las ramas resistivas conectadas en paralelo.
 
-Debido al incremento de la resistencia equivalente en el caso, se espera una constante de tiempo mayor y una recuperación más lenta del voltaje nodal.
+Debido al incremento de $R_{eq}$ en el caso, la descarga capacitiva presenta una constante de tiempo aproximada mayor que la condición de control.
 
-### Comparación general
-
-| Característica | Control | Caso |
-|---|---|---|
-| Resistencia equivalente | Menor | Mayor |
-| Atenuación resistiva | Mayor | Menor |
-| Amplitud nodal esperada | Menor | Mayor |
-| Constante de tiempo | Menor | Mayor |
-| Recuperación capacitiva | Más rápida | Más lenta |
-
-**Nota:** las características anteriores corresponden a predicciones obtenidas mediante el análisis circuital. No deben interpretarse como resultados experimentales ni como una validación clínica de la bronquitis.
+Estas diferencias permiten comparar cualitativamente la respuesta de ambas condiciones sin asumir que el circuito reproduce directamente el comportamiento clínico de la bronquitis.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="limitaciones"></a>
-## Limitaciones del modelo propuesto
+## Limitaciones del modelo
 
-El modelo eléctrico permite estudiar de manera simplificada las modificaciones paramétricas de un sistema de segundo orden. Sin embargo, presenta limitaciones importantes respecto a la representación de la fisiología respiratoria real.
+El circuito propuesto permite estudiar el efecto de las variaciones paramétricas sobre un sistema eléctrico de segundo orden. Sin embargo, es importante considerar las limitaciones de la analogía utilizada.
 
 ### 1. Simplificación estructural
 
-Un circuito lineal de parámetros concentrados con tres resistencias conectadas en paralelo no reproduce completamente la arquitectura de las vías respiratorias, la ramificación bronquial ni la mecánica no lineal de la caja torácica.
+Un circuito lineal de parámetros concentrados con tres resistencias paralelas no reproduce la arquitectura dicotómica de las 23 generaciones bronquiales, la mecánica no lineal de la caja torácica ni la dependencia entre volumen y flujo de las vías aéreas.
 
 ### 2. Procesos fisiológicos ausentes
 
 El modelo no contempla directamente:
 
-- El intercambio gaseoso alveolar de oxígeno y dióxido de carbono.
+- El intercambio gaseoso alveolar de oxígeno ($O_2$) y dióxido de carbono ($CO_2$).
 - La perfusión capilar pulmonar.
 - El control neural y quimiorreceptor de la ventilación.
 - Las propiedades reológicas no newtonianas del moco.
 - El colapso dinámico de las vías aéreas pequeñas durante la espiración.
-- La dependencia entre el volumen pulmonar y el flujo de aire.
 
-### 3. Consideraciones sobre la topología
+### 3. Interpretación de los parámetros
 
-En una analogía clásica, donde el capacitor alveolar recibe flujo a través de una resistencia bronquial en serie, el incremento de dicha resistencia reduce la amplitud del llenado alveolar.
+Los parámetros eléctricos fueron seleccionados con fines académicos y no corresponden a mediciones clínicas directas.
 
-Sin embargo, en el circuito utilizado, las resistencias \(R_1\), \(R_2\) y \(R_3\) se encuentran conectadas en paralelo con \(C_s\). Por esta razón, incrementar sus valores reduce la corriente derivada a tierra y tiende a aumentar el voltaje en el capacitor.
+Por lo tanto, las diferencias entre las respuestas de control y caso no demuestran que el circuito reproduzca fielmente la fisiopatología de la bronquitis ni constituyen una validación experimental o clínica.
 
-Esta diferencia debe considerarse al interpretar los resultados, ya que la disposición de los componentes determina el comportamiento eléctrico del modelo.
+### 4. Homogeneidad del modelo
 
-### 4. Homogeneidad de los parámetros
+La bronquitis puede afectar de manera heterogénea distintas regiones bronquiales. Sin embargo, el circuito utiliza una representación simplificada mediante tres resistencias paralelas.
 
-La bronquitis puede afectar de manera heterogénea diferentes regiones bronquiales. Por ello, asignar el mismo valor a las tres resistencias representa una simplificación.
-
-Una alternativa para estudios posteriores sería utilizar valores desiguales en \(R_1\), \(R_2\) y \(R_3\), así como evaluar modificaciones moderadas en la capacitancia.
-
-### 5. Alcance del modelo
-
-Los parámetros eléctricos fueron seleccionados de manera heurística. Por lo tanto, obtener respuestas diferentes entre control y caso no demuestra que el circuito reproduzca fielmente la fisiopatología de la bronquitis ni constituye una validación experimental o clínica.
+Una alternativa para ampliar el modelo sería asignar valores diferentes a $R_1$, $R_2$ y $R_3$ para representar variaciones regionales, así como estudiar cambios moderados en $C_s$.
 
 [Volver al contenido](#contenido)
 
 ---
 
-<a id="implementacion"></a>
+<a id="matlab"></a>
 ## Implementación en MATLAB y Simulink
 
-La implementación en Simulink permite representar el circuito eléctrico equivalente mediante sus componentes y analizar el comportamiento del sistema ante la señal de entrada seleccionada.
-
-La topología debe conservarse para las condiciones de control y caso, modificando únicamente los valores correspondientes a las tres resistencias conectadas en paralelo.
+La implementación computacional permite representar el circuito eléctrico equivalente y analizar el comportamiento de las condiciones de control y caso.
 
 ### 1. Construcción del circuito
 
-Se consideran los siguientes elementos:
+Se debe construir el circuito considerando la siguiente configuración:
 
-- Fuente de voltaje controlada.
-- Resistencia \(R_t\).
-- Inductancia \(L_t\).
-- Tres resistencias paralelas \(R_1\), \(R_2\) y \(R_3\).
-- Capacitor \(C_s\).
-- Sensor de voltaje.
-- Referencia eléctrica.
+- Fuente de voltaje controlada por la señal de entrada.
+- Resistencia $R_t$ conectada en serie.
+- Inductancia $L_t$ conectada en serie.
+- Tres resistencias $R_1$, $R_2$ y $R_3$ conectadas en paralelo.
+- Capacitor $C_s$ conectado en paralelo con las resistencias.
+- Sensor de voltaje para medir la respuesta del nodo de salida.
+- Referencia eléctrica o tierra.
 
 ### 2. Configuración de las condiciones
 
-Se construyen dos modelos:
+Se construyen dos modelos con la misma topología, pero con diferentes valores en las ramas resistivas.
 
 **Control:**
 
-\[
-R_1=R_2=R_3=2.2\,k\Omega
-\]
+- $R_t=1\ k\Omega$
+- $L_t=100\ mH$
+- $C_s=1\ \mu F$
+- $R_1=R_2=R_3=2.2\ k\Omega$
 
 **Caso:**
 
-\[
-R_1=R_2=R_3=10\,k\Omega
-\]
+- $R_t=1\ k\Omega$
+- $L_t=100\ mH$
+- $C_s=1\ \mu F$
+- $R_1=R_2=R_3=10\ k\Omega$
 
-En ambos modelos se conservan:
+### 3. Señal de entrada
 
-\[
-R_t=1\,k\Omega
-\]
+Se utiliza un pulso rectangular con amplitud de $1\ V$, tiempo de inicio de $0.2\ s$ y duración de $1\s$.
 
-\[
-L_t=100\,mH
-\]
+El intervalo total de simulación corresponde a $0$ a $3\s$.
 
-\[
-C_s=1\,\mu F
-\]
+### 4. Comparación de las respuestas
 
-### 3. Aplicación de la señal de entrada
+Se comparan las respuestas obtenidas para las condiciones de control y caso, considerando:
 
-Se configura un pulso rectangular de amplitud \(1\,V\), con inicio en \(0.2\,s\) y duración de \(1\,s\).
+- Amplitud de la salida.
+- Respuesta transitoria.
+- Tiempo de establecimiento.
+- Comportamiento de carga y descarga del capacitor.
+- Diferencias entre las constantes de tiempo aproximadas.
 
-El intervalo total de simulación corresponde a:
-
-\[
-t\in[0,3]\,s
-\]
-
-### 4. Registro de la salida
-
-Se utiliza un sensor de voltaje para registrar la respuesta nodal del capacitor \(C_s\).
-
-La salida permite observar:
-
-- La respuesta durante la aplicación del pulso.
-- La amplitud alcanzada por cada condición.
-- Las diferencias en el comportamiento transitorio.
-- La recuperación después de retirar el estímulo.
-
-### 5. Comparación de las condiciones
-
-Las simulaciones de control y caso deben utilizar la misma señal de entrada, topología y configuración temporal para facilitar la comparación de sus respuestas.
+La comparación debe realizarse utilizando la misma señal de entrada y el mismo intervalo de simulación para ambas condiciones.
 
 [Volver al contenido](#contenido)
 
@@ -589,92 +618,86 @@ Las simulaciones de control y caso deben utilizar la misma señal de entrada, to
 <a id="flujo"></a>
 ## Flujo de trabajo
 
-El desarrollo de la práctica sigue una secuencia que integra la interpretación fisiológica, la construcción del modelo eléctrico y el análisis de su comportamiento dinámico.
-
 ```mermaid
 flowchart TD
     A[Descripción del sistema respiratorio] --> B[Identificación de la bronquitis]
-    B --> C[Identificación de propiedades fisiológicas]
-    C --> D[Propuesta de analogía eléctrica]
-    D --> E[Construcción del circuito equivalente]
-    E --> F[Definición de parámetros]
-    F --> G[Condición de control y caso]
-    G --> H[Cálculo de resistencia equivalente]
-    H --> I[Selección de señal de entrada]
-    I --> J[Implementación en Simulink]
-    J --> K[Simulación de ambas condiciones]
-    K --> L[Registro de la salida]
-    L --> M[Comparación de respuestas]
-    M --> N[Interpretación fisiológica]
-    N --> O[Identificación de limitaciones]
-    O --> P[Documentación en GitHub]
+    B --> C[Identificación de las propiedades fisiológicas]
+    C --> D[Propuesta de la analogía eléctrica]
+    D --> E[Identificación de los componentes]
+    E --> F[Definición de parámetros de control y caso]
+    F --> G[Cálculo de la resistencia equivalente]
+    G --> H[Formulación matemática]
+    H --> I[Selección de la señal de entrada]
+    I --> J[Implementación en MATLAB y Simulink]
+    J --> K[Simulación de control y caso]
+    K --> L[Comparación de respuestas]
+    L --> M[Interpretación de resultados]
+    M --> N[Documentación del proyecto]
 ```
 
-El procedimiento permite relacionar las propiedades fisiológicas del sistema respiratorio con los parámetros del circuito y analizar las diferencias que se producen al modificar las resistencias.
+El procedimiento integra la descripción fisiológica, el desarrollo de la analogía eléctrica, la definición de parámetros, la formulación matemática, la simulación computacional y la interpretación de las diferencias entre ambas condiciones.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="actividades"></a>
-## Actividades del estudiante
+## Actividades del proyecto
 
-La práctica se organiza en diferentes etapas para facilitar el desarrollo del modelo y la interpretación de los resultados.
+El desarrollo del proyecto sigue una secuencia de **descripción fisiológica, modelado, análisis, simulación e interpretación**.
 
-### Etapa 1. Análisis fisiológico
+### Etapa 1. Descripción fisiológica
 
 - [ ] Describir el funcionamiento normal del sistema respiratorio.
 - [ ] Identificar los procesos de ventilación, difusión y perfusión.
 - [ ] Investigar las alteraciones funcionales asociadas con la bronquitis.
-- [ ] Identificar los cambios en la resistencia de las vías aéreas.
-- [ ] Relacionar las propiedades fisiológicas con los componentes eléctricos.
+- [ ] Identificar las propiedades fisiológicas que se representarán mediante componentes eléctricos.
 
 ### Etapa 2. Construcción de la analogía eléctrica
 
-- [ ] Identificar la fuente de entrada.
-- [ ] Identificar las resistencias, inductancia y capacitancia.
-- [ ] Establecer la función fisiológica de cada componente.
-- [ ] Representar la topología del circuito eléctrico.
+- [ ] Identificar la función de la fuente controlada.
+- [ ] Relacionar la resistencia con la oposición al flujo aéreo.
+- [ ] Relacionar la inductancia con la inertancia del gas.
+- [ ] Relacionar la capacitancia con la distensibilidad pulmonar.
+- [ ] Establecer la configuración de las tres ramas resistivas.
 - [ ] Identificar el nodo de salida y el sensor de voltaje.
-- [ ] Diferenciar las condiciones de control y caso.
 
-### Etapa 3. Definición y análisis de parámetros
+### Etapa 3. Definición de parámetros y formulación matemática
 
-- [ ] Establecer los valores de los componentes eléctricos.
-- [ ] Identificar los parámetros que permanecen constantes.
-- [ ] Identificar los parámetros que se modifican.
-- [ ] Calcular la resistencia equivalente del bloque paralelo.
-- [ ] Comparar los valores obtenidos para control y caso.
-- [ ] Analizar la influencia de las resistencias sobre el circuito.
+- [ ] Establecer los valores de los componentes para el control.
+- [ ] Establecer los valores de los componentes para el caso.
+- [ ] Calcular la resistencia equivalente de las ramas paralelas.
+- [ ] Comparar los valores de resistencia equivalente.
+- [ ] Formular la relación de impedancias del circuito.
+- [ ] Obtener la función de transferencia del sistema.
+- [ ] Identificar el orden del modelo.
 
 ### Etapa 4. Selección de la señal de entrada
 
-- [ ] Analizar las diferentes señales de entrada.
-- [ ] Seleccionar el pulso rectangular de duración finita.
-- [ ] Definir la amplitud de la señal.
-- [ ] Establecer el tiempo de inicio y duración.
+- [ ] Analizar las características de las señales de entrada posibles.
+- [ ] Seleccionar un pulso rectangular de duración finita.
+- [ ] Establecer la amplitud de la señal.
+- [ ] Establecer el tiempo de inicio y duración del pulso.
 - [ ] Definir el intervalo total de simulación.
 
 ### Etapa 5. Implementación y simulación
 
 - [ ] Construir el circuito equivalente en Simulink.
-- [ ] Configurar los valores de la condición de control.
-- [ ] Configurar los valores de la condición de caso.
-- [ ] Aplicar la misma señal de entrada a ambos modelos.
+- [ ] Configurar los componentes de la condición de control.
+- [ ] Configurar los componentes de la condición de caso.
+- [ ] Incorporar la señal de entrada.
 - [ ] Ejecutar las simulaciones.
-- [ ] Registrar el voltaje nodal mediante el sensor.
-- [ ] Obtener las respuestas de ambas condiciones.
-- [ ] Comparar las respuestas obtenidas.
+- [ ] Registrar las respuestas de ambas condiciones.
+- [ ] Comparar las gráficas obtenidas.
 
 ### Etapa 6. Interpretación y documentación
 
 - [ ] Analizar las diferencias de amplitud.
-- [ ] Comparar las constantes de tiempo.
+- [ ] Comparar las constantes de tiempo aproximadas.
 - [ ] Interpretar el comportamiento transitorio.
-- [ ] Analizar la recuperación después del estímulo.
 - [ ] Identificar las limitaciones de la analogía.
-- [ ] Documentar el procedimiento y los resultados.
-- [ ] Organizar las evidencias en GitHub.
+- [ ] Organizar las imágenes y evidencias del proyecto.
+- [ ] Documentar el procedimiento y las conclusiones.
 
 [Volver al contenido](#contenido)
 
@@ -683,32 +706,31 @@ La práctica se organiza en diferentes etapas para facilitar el desarrollo del m
 <a id="estructura"></a>
 ## Estructura del repositorio
 
-La organización de los archivos correspondientes a la práctica se propone de la siguiente manera:
+La organización de los archivos correspondientes al proyecto se presenta de la siguiente manera:
 
 ```text
 .
 ├── README.md
 ├── Imagenes/
-│   ├── Sistema respiratorio.png
-│   ├── Analogía eléctrica.png
-│   └── Resultados/
-│       └── Comparacion_Control_Caso.png
-├── Analisis_Matematico.pdf
+│   └── Sistema respiratorio.png
+├── Analisis_Matematico/
+│   └── Formulacion_del_modelo.pdf
 ├── MATLAB/
-│   └── Modelado_Respiratorio.mlx
+│   └── Codigo_Practica.m
 ├── Simulink/
 │   ├── Modelo_Control.slx
 │   └── Modelo_Caso.slx
 ├── Resultados/
-│   ├── Comparacion_Control_Caso.pdf
-│   └── Analisis_Resultados.pdf
+│   ├── Respuesta_Control.png
+│   ├── Respuesta_Caso.png
+│   └── Comparacion_Control_Caso.png
+├── Documentacion/
+│   └── Reporte_del_proyecto.pdf
 ├── CITATION.cff
 └── LICENSE
 ```
 
-**Criterio de nombres:** la estructura anterior es una propuesta de organización. Los nombres de archivos y carpetas deben ajustarse a los documentos, modelos y evidencias que realmente se incorporen al repositorio.
-
-Las imágenes y los resultados de simulación deberán agregarse conforme se obtengan durante el desarrollo de la práctica.
+**Criterio de nombres:** la estructura anterior es una propuesta de organización. Los nombres de los archivos y las carpetas deben ajustarse a los modelos, programas y evidencias que se incorporen realmente al repositorio. Las imágenes y resultados deben agregarse conforme se obtengan durante el desarrollo del proyecto.
 
 [Volver al contenido](#contenido)
 
@@ -719,31 +741,28 @@ Las imágenes y los resultados de simulación deberán agregarse conforme se obt
 
 ### Software
 
-- **MATLAB:** para el desarrollo de cálculos y análisis matemático.
-- **Simulink:** para la implementación y simulación del circuito equivalente.
-- **Simscape Electrical:** para la representación de componentes eléctricos, si se utiliza esta herramienta.
-- **Git y GitHub:** para organizar y documentar los archivos de la práctica.
+- **MATLAB:** para el desarrollo del análisis matemático y la representación de las respuestas.
+- **Simulink:** para la construcción y simulación del circuito equivalente.
+- **Simscape Electrical:** en caso de utilizar componentes eléctricos físicos dentro del entorno de simulación.
+- **Git y GitHub:** para organizar y presentar los archivos del proyecto.
 
 ### Componentes del modelo
 
+- Fuente de voltaje controlada.
+- Resistencias eléctricas.
+- Inductancia.
+- Capacitor.
+- Sensor de voltaje.
+- Referencia eléctrica o tierra.
+
+### Parámetros utilizados
+
 | Componente | Valor de control | Valor de caso |
 |---|---:|---:|
-| \(R_t\) | \(1\,k\Omega\) | \(1\,k\Omega\) |
-| \(L_t\) | \(100\,mH\) | \(100\,mH\) |
-| \(C_s\) | \(1\,\mu F\) | \(1\,\mu F\) |
-| \(R_1\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-| \(R_2\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-| \(R_3\) | \(2.2\,k\Omega\) | \(10\,k\Omega\) |
-
-### Señal de entrada
-
-| Parámetro | Valor |
-|---|---:|
-| Tipo de señal | Pulso rectangular |
-| Amplitud | \(1\,V\) |
-| Inicio | \(0.2\,s\) |
-| Duración | \(1\,s\) |
-| Tiempo de simulación | \(3\,s\) |
+| $R_t$ | $1\,k\Omega$ | $1\,k\Omega$ |
+| $L_t$ | $100\,mH$ | $100\,mH$ |
+| $C_s$ | $1\,\mu F$ | $1\,\mu F$ |
+| $R_1$, $R_2$, $R_3$ | $2.2\,k\Omega$ | $10\,k\Omega$ |
 
 [Volver al contenido](#contenido)
 
@@ -754,46 +773,31 @@ Las imágenes y los resultados de simulación deberán agregarse conforme se obt
 
 ### Secuencia de reproducción
 
-1. Consultar la descripción fisiológica del sistema respiratorio.
-2. Identificar las alteraciones asociadas con la bronquitis.
-3. Establecer la correspondencia entre las propiedades fisiológicas y los componentes eléctricos.
-4. Construir el circuito equivalente.
-5. Definir los parámetros de las condiciones de control y caso.
-6. Calcular la resistencia equivalente de las ramas paralelas.
-7. Seleccionar la señal de entrada tipo pulso rectangular.
-8. Configurar los parámetros temporales de la simulación.
-9. Implementar el circuito en Simulink.
-10. Ejecutar las simulaciones correspondientes a control y caso.
-11. Registrar las respuestas mediante el sensor de voltaje.
-12. Comparar las respuestas obtenidas.
-13. Analizar las diferencias de amplitud, tiempo de respuesta y recuperación.
-14. Identificar las limitaciones del modelo.
-15. Organizar los archivos, resultados y evidencias en GitHub.
+1. Consultar la descripción fisiológica del sistema respiratorio y las alteraciones relacionadas con la bronquitis.
+2. Identificar las propiedades fisiológicas que se representarán mediante la analogía eléctrica.
+3. Construir el circuito equivalente de acuerdo con la topología establecida.
+4. Definir los valores de los componentes para las condiciones de control y caso.
+5. Calcular la resistencia equivalente de las tres ramas resistivas.
+6. Obtener la representación matemática del circuito.
+7. Configurar la señal de entrada.
+8. Implementar el circuito en MATLAB y Simulink.
+9. Ejecutar las simulaciones de ambas condiciones.
+10. Comparar las respuestas obtenidas.
+11. Interpretar las diferencias observadas.
+12. Documentar los resultados y las limitaciones del modelo.
 
-### Resultados y entregables
+### Entregables
 
-| Entregable | Evidencia solicitada |
+| Entregable | Descripción |
 |---|---|
 | Análisis fisiológico | Descripción del sistema respiratorio y de la bronquitis |
-| Analogía eléctrica | Correspondencia entre propiedades fisiológicas y componentes eléctricos |
-| Diagrama del circuito | Representación de la topología del modelo |
-| Parámetros eléctricos | Tabla de valores de control y caso |
-| Análisis matemático | Cálculo de la resistencia equivalente |
-| Señal de entrada | Expresión matemática y parámetros del pulso |
+| Analogía eléctrica | Correspondencia entre los componentes y las propiedades fisiológicas |
+| Diagrama del circuito | Representación de la topología eléctrica |
+| Análisis matemático | Desarrollo de las relaciones y ecuaciones del circuito |
+| Parámetros | Valores utilizados para las condiciones de control y caso |
 | Modelo de Simulink | Implementación del circuito equivalente |
-| Resultados de control | Respuesta obtenida para la condición de referencia |
-| Resultados de caso | Respuesta obtenida para la condición alterada |
-| Comparación | Gráficas de ambas condiciones |
-| Interpretación | Análisis de las diferencias observadas |
-| Documentación | README y archivos organizados en GitHub |
-
-### Criterios de presentación académica
-
-La documentación debe distinguir entre las propiedades fisiológicas del sistema respiratorio, las correspondencias establecidas mediante la analogía eléctrica y el comportamiento obtenido mediante las simulaciones.
-
-Las gráficas deben acompañarse de una explicación que permita identificar las diferencias entre las condiciones de control y caso, considerando la influencia de los parámetros eléctricos sobre la respuesta dinámica.
-
-Asimismo, debe reconocerse que el modelo representa una aproximación cualitativa y que sus resultados no constituyen una validación clínica de la bronquitis.
+| Gráficas | Respuestas obtenidas durante las simulaciones |
+| README | Documentación del procedimiento y del modelo |
 
 [Volver al contenido](#contenido)
 
@@ -802,35 +806,25 @@ Asimismo, debe reconocerse que el modelo representa una aproximación cualitativ
 <a id="conclusiones"></a>
 ## Conclusiones
 
-El modelo eléctrico implementado permite estudiar de manera didáctica cómo la modificación de los parámetros de un circuito de segundo orden afecta el comportamiento dinámico de un sistema.
+El modelo eléctrico propuesto permite estudiar de manera cualitativa cómo las variaciones de los parámetros de un circuito modifican la respuesta dinámica de un sistema. En el contexto del sistema respiratorio, el incremento de las resistencias paralelas representa conceptualmente un aumento de la oposición al flujo, relacionado con las alteraciones que se presentan durante la bronquitis.
 
-En el contexto del sistema respiratorio, el incremento de las resistencias conectadas en paralelo representa conceptualmente el aumento de la resistencia de las vías aéreas asociado con la bronquitis. Sin embargo, debido a la disposición de los componentes en el circuito, es necesario considerar cuidadosamente la interpretación de la variable de salida.
+La comparación entre las condiciones de control y caso permite observar que el aumento de la resistencia equivalente modifica la proporción de voltaje presente en el nodo de salida y la constante de tiempo aproximada asociada con el capacitor.
 
-El análisis permite identificar que el aumento de la resistencia equivalente modifica la distribución de corriente, la amplitud del voltaje nodal y la constante de tiempo asociada con el capacitor.
+Sin embargo, la interpretación de estos resultados requiere considerar la topología del circuito, debido a que las resistencias se encuentran conectadas en paralelo con el capacitor y no representan directamente una obstrucción bronquial en serie con el compartimento alveolar.
 
-Por lo tanto, la analogía eléctrica constituye una herramienta útil para comprender las relaciones entre parámetros físicos y comportamiento dinámico, siempre que se reconozcan sus simplificaciones y limitaciones.
+Por lo tanto, el circuito constituye una aproximación didáctica para analizar las relaciones entre resistencia, capacitancia, inductancia y respuesta temporal. En Ingeniería Biomédica, este tipo de analogías resulta útil para comprender el comportamiento de sistemas fisiológicos mediante herramientas de modelado, siempre que se reconozcan sus alcances y limitaciones y no se interpreten como modelos clínicos validados.
 
 [Volver al contenido](#contenido)
 
 ---
 
 <a id="referencias"></a>
-## Referencias
+## Referencias bibliográficas
 
-[1] Bates, J. H. T. (2009). *Lung Mechanics: An Inverse Modeling Approach*. Cambridge University Press. https://doi.org/10.1017/CBO9780511627156
-
-[2] Hall, J. E., & Hall, M. E. (2020). *Guyton and Hall Textbook of Medical Physiology* (14th ed.). Elsevier.
-
-[3] Lutchen, K. R., & Gillis, H. (1997). Relationship between heterogeneous changes in airway morphometry and lung resistance and elastance. *Journal of Applied Physiology*, 83(4), 1196–1208. https://doi.org/10.1152/jappl.1997.83.4.1196
-
-[4] West, J. B., & Luks, A. M. (2021). *West's Respiratory Physiology: The Essentials* (11th ed.). Wolters Kluwer.
+- Bates, J. H. T. (2009). *Lung Mechanics: An Inverse Modeling Approach*. Cambridge University Press. https://doi.org/10.1017/CBO9780511627156
+- Hall, J. E., & Hall, M. E. (2020). *Guyton and Hall Textbook of Medical Physiology* (14th ed.). Elsevier.
+- Lutchen, K. R., & Gillis, H. (1997). Relationship between heterogeneous changes in airway morphometry and lung resistance and elastance. *Journal of Applied Physiology, 83*(4), 1196–1208. https://doi.org/10.1152/jappl.1997.83.4.1196
+- West, J. B., & Luks, A. M. (2021). *West's Respiratory Physiology: The Essentials* (11th ed.). Wolters Kluwer.
 
 ---
 
-## Uso académico
-
-Este repositorio se utiliza como evidencia de la práctica **Modelado cualitativo del sistema respiratorio y bronquitis mediante analogía eléctrica**, correspondiente a la asignatura Modelado de Sistemas Fisiológicos.
-
-Su finalidad es desarrollar habilidades de interpretación fisiológica, modelado matemático, aplicación de analogías eléctricas y análisis del comportamiento dinámico de sistemas de segundo orden.
-
-El modelo representa de manera simplificada las propiedades mecánicas asociadas con la ventilación pulmonar y las modificaciones paramétricas relacionadas con la bronquitis. Por lo tanto, los resultados obtenidos permiten estudiar el comportamiento del circuito equivalente con fines académicos, sin establecer una equivalencia directa con mediciones fisiológicas reales.
